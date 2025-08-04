@@ -1,0 +1,18 @@
+<div class="center-btn">
+  <button (click)="fetchMessages()" [disabled]="loading">Afficher les messages</button>
+</div>
+<table *ngIf="messages.length">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Contenu</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let msg of messages">
+      <td>{{ msg.id }}</td>
+      <td>{{ msg.contenu }}</td>
+    </tr>
+  </tbody>
+</table>
+<p *ngIf="loading">Chargement...</p> 
